@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal Skincare Harian</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Quicksand', 'sans-serif'],
+                    },
+                    colors: {
+                        pink: {
+                            50: '#fdf2f8',
+                            100: '#fce7f3',
+                            200: '#fbcfe8',
+                            300: '#f9a8d4',
+                            400: '#f472b6',
+                            500: '#ec4899',
+                            600: '#db2777',
+                            700: '#be185d',
+                            800: '#9d174d',
+                            900: '#831843',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar for a cuter look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fdf2f8; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #fbcfe8; 
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #f9a8d4; 
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.4s ease-in-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-pink-50 text-gray-800 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-3xl mx-auto">
+        <!-- Header -->
+        <header class="text-center mb-8 fade-in">
+            <div class="inline-block bg-white p-4 rounded-full shadow-md shadow-pink-200 mb-4">
+                <i class="fa-solid fa-spa text-4xl text-pink-500"></i>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold text-pink-700 mb-2">My Skincare Routine</h1>
+            <p class="text-pink-600 font-medium">Temukan jadwal perawatan kulit terbaik untuk jenis kulitmu! ✨</p>
+        </header>
+
+        <!-- Selector Section -->
+        <div class="bg-white rounded-2xl shadow-lg shadow-pink-100 p-6 mb-8 border border-pink-100 fade-in" style="animation-delay: 0.1s;">
+            <label for="skin-type" class="block text-lg font-semibold text-pink-800 mb-3">
+                <i class="fa-solid fa-magnifying-glass text-pink-400 mr-2"></i> Pilih Jenis Kulitmu:
+            </label>
+            <div class="relative">
+                <select id="skin-type" class="block w-full appearance-none bg-pink-50 border-2 border-pink-200 text-pink-900 py-3 px-4 pr-8 rounded-xl leading-tight focus:outline-none focus:bg-white focus:border-pink-500 focus:ring-4 focus:ring-pink-100 transition-all cursor-pointer font-medium">
+                    <option value="normal">Normal (Keseimbangan air & minyak baik)</option>
+                    <option value="kering">Kering (Sering terasa tertarik & mengelupas)</option>
+                    <option value="berminyak">Berminyak (Mengkilap & rentan berjerawat)</option>
+                    <option value="kombinasi">Kombinasi (Berminyak di T-Zone, kering di area lain)</option>
+                    <option value="sensitif">Sensitif (Mudah merah, gatal & iritasi)</option>
+                </select>
+                <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-4 text-pink-600">
+                    <i class="fa-solid fa-chevron-down"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Routine Display Container -->
+        <div id="routine-container" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Pagi (AM) -->
+            <div class="bg-white rounded-2xl shadow-lg shadow-pink-100 p-6 border-t-4 border-pink-400 fade-in" style="animation-delay: 0.2s;">
+                <div class="flex items-center mb-6 pb-4 border-b-2 border-pink-50">
+                    <div class="bg-pink-100 p-3 rounded-full mr-4 text-pink-500">
+                        <i class="fa-solid fa-sun text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-pink-700">Pagi Hari (AM)</h2>
+                </div>
+                <div id="am-routine" class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 before:to-transparent">
+                    <!-- Data Pagi akan diisi oleh JS -->
+                </div>
+            </div>
+
+            <!-- Malam (PM) -->
+            <div class="bg-white rounded-2xl shadow-lg shadow-pink-100 p-6 border-t-4 border-purple-500 fade-in" style="animation-delay: 0.3s;">
+                <div class="flex items-center mb-6 pb-4 border-b-2 border-pink-50">
+                    <div class="bg-purple-100 p-3 rounded-full mr-4 text-purple-600">
+                        <i class="fa-solid fa-moon text-2xl"></i>
+                    </div>
+                    <h2 class="text-2xl font-bold text-purple-800">Malam Hari (PM)</h2>
+                </div>
+                <div id="pm-routine" class="space-y-6 relative">
+                    <!-- Data Malam akan diisi oleh JS -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-12 text-pink-500 text-sm font-medium">
+            <p><i class="fa-solid fa-heart mr-1"></i> Jangan lupa untuk selalu patch test produk baru!</p>
+            <p class="mt-1">Konsistensi adalah kunci kulit sehat berseri.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript Data & Logic -->
+    <script>
+        // Database Skincare
+        const skincareData = {
+            normal: {
+                am: [
+                    { name: "Pembersih Wajah (Gentle Cleanser)", desc: "Sabun cuci muka berbahan lembut untuk mengangkat kotoran sisa semalaman tanpa merusak skin barrier.", icon: "fa-pump-soap" },
+                    { name: "Toner (Opsional)", desc: "Toner hidrasi ringan untuk menyegarkan dan menyeimbangkan pH kulit setelah cuci muka.", icon: "fa-bottle-water" },
+                    { name: "Pelembap (Moisturizer)", desc: "Pilih pelembap bertekstur lotion atau krim ringan untuk menjaga kelembapan kulit sepanjang hari.", icon: "fa-jar" },
+                    { name: "Sunscreen", desc: "Wajib! Gunakan minimal SPF 30 sebanyak dua ruas jari untuk melindungi dari sinar UV.", icon: "fa-sun-plant-wilt" }
+                ],
+                pm: [
+                    { name: "First Cleanser", desc: "Gunakan Micellar Water, Cleansing Balm, atau Cleansing Oil untuk meluruhkan makeup dan sunscreen.", icon: "fa-droplet" },
+                    { name: "Second Cleanser", desc: "Cuci muka dengan sabun wajah lembut (seperti rutinitas pagi) untuk memastikan wajah benar-benar bersih.", icon: "fa-pump-soap" },
+                    { name: "Serum (Opsional)", desc: "Serum antioksidan (seperti Vitamin C) atau anti-aging (Retinol tipis) untuk menutrisi kulit.", icon: "fa-eye-dropper" },
+                    { name: "Pelembap Malam", desc: "Krim malam yang sedikit lebih kaya/tebal dari pagi hari untuk mengunci kelembapan saat tidur.", icon: "fa-jar" }
+                ]
+            },
+            kering: {
+                am: [
+                    { name: "Pembersih Wajah (Hydrating)", desc: "Bisa dibilas air saja (jika sangat kering) atau gunakan sabun cuci muka non-foaming (tidak berbusa banyak) berbahan dasar krim/susu.", icon: "fa-pump-soap" },
+                    { name: "Hydrating Toner", desc: "Gunakan toner yang kaya akan Hyaluronic Acid atau Glycerin. Bisa diaplikasikan 2-3 lapis.", icon: "fa-bottle-water" },
+                    { name: "Serum Hidrasi", desc: "Serum Hyaluronic Acid diaplikasikan di atas kulit yang masih setengah lembap untuk menarik air ke dalam kulit.", icon: "fa-eye-dropper" },
+                    { name: "Pelembap (Krim Tebal)", desc: "Gunakan moisturizer dengan kandungan Ceramide atau Shea Butter untuk mencegah hilangnya air.", icon: "fa-jar" },
+                    { name: "Sunscreen", desc: "Pilih sunscreen dengan hasil akhir dewy/glowing yang mengandung ekstra pelembap.", icon: "fa-sun-plant-wilt" }
+                ],
+                pm: [
+                    { name: "Cleansing Balm / Oil", desc: "Pembersih tahap pertama berbahan dasar minyak sangat baik untuk kulit kering karena tidak mengikis minyak alami wajah.", icon: "fa-droplet" },
+                    { name: "Hydrating Cleanser", desc: "Sabun cuci muka yang sama dengan pagi hari.", icon: "fa-pump-soap" },
+                    { name: "Eksfoliasi (1-2x Seminggu)", desc: "Gunakan AHA (Lactic Acid/Glycolic Acid) untuk mengangkat sel kulit mati yang menumpuk penyebab kulit kusam dan bersisik.", icon: "fa-sparkles" },
+                    { name: "Pelembap & Face Oil", desc: "Kunci semua nutrisi dengan pelembap yang sangat kaya (Rich Cream). Bisa ditambahkan 1-2 tetes Face Oil (seperti Rosehip atau Squalane).", icon: "fa-jar" }
+                ]
+            },
+            berminyak: {
+                am: [
+                    { name: "Pembersih Wajah (Gel/Foaming)", desc: "Sabun wajah bertekstur gel yang dapat membersihkan minyak berlebih namun tidak meninggalkan efek ketarik.", icon: "fa-pump-soap" },
+                    { name: "Toner (Astringent/BHA ringan)", desc: "Toner dengan kandungan Salicylic Acid ringan, Witch Hazel, atau Green Tea untuk mengontrol sebum.", icon: "fa-bottle-water" },
+                    { name: "Serum Niacinamide", desc: "Sangat bagus untuk mengontrol produksi minyak dan memudarkan bekas jerawat kemerahan.", icon: "fa-eye-dropper" },
+                    { name: "Pelembap (Gel/Water-based)", desc: "Pilih pelembap bertekstur gel transparan atau lotion cair yang mudah menyerap dan non-comedogenic.", icon: "fa-jar" },
+                    { name: "Sunscreen (Matte Finish)", desc: "Gunakan sunscreen bertekstur gel cair dengan hasil akhir matte agar tidak terlihat kusam saat siang hari.", icon: "fa-sun-plant-wilt" }
+                ],
+                pm: [
+                    { name: "Micellar Water / Cleansing Oil", desc: "Wajib double cleansing karena produksi minyak berlebih mudah menyumbat pori. Cleansing oil sangat ampuh meluruhkan sebum.", icon: "fa-droplet" },
+                    { name: "Gel Cleanser", desc: "Sabun cuci muka untuk membersihkan sisa cleansing oil/micellar water.", icon: "fa-pump-soap" },
+                    { name: "Eksfoliasi (2-3x Seminggu)", desc: "Gunakan BHA (Salicylic Acid) untuk membersihkan pori-pori tersumbat secara mendalam dan mencegah jerawat/komedo.", icon: "fa-sparkles" },
+                    { name: "Pelembap Ringan", desc: "Gunakan pelembap gel secukupnya untuk menjaga hidrasi. Kulit berminyak tetap butuh pelembap!", icon: "fa-jar" }
+                ]
+            },
+            kombinasi: {
+                am: [
+                    { name: "Pembersih Wajah (Gentle Gel)", desc: "Pembersih yang seimbang: cukup membersihkan T-Zone (dahi, hidung, dagu) tapi tidak mengeringkan U-Zone (pipi).", icon: "fa-pump-soap" },
+                    { name: "Toner (Balancing)", desc: "Toner yang menghidrasi sekaligus menyeimbangkan pH. Tepuk-tepuk ringan di seluruh wajah.", icon: "fa-bottle-water" },
+                    { name: "Pelembap (Lotion Ringan)", desc: "Gunakan pelembap bertekstur lotion. Aplikasikan lebih tipis di area T-Zone dan sedikit lebih tebal di pipi.", icon: "fa-jar" },
+                    { name: "Sunscreen", desc: "Sunscreen bertekstur lotion ringan atau gel yang nyaman untuk seluruh area wajah.", icon: "fa-sun-plant-wilt" }
+                ],
+                pm: [
+                    { name: "Double Cleansing", desc: "Micellar water di area T-Zone sangat membantu, atau Cleansing Balm untuk seluruh wajah dilanjutkan sabun cuci muka.", icon: "fa-droplet" },
+                    { name: "Multi-Eksfoliasi (1-2x Seminggu)", desc: "Trik: Gunakan BHA (Salicylic Acid) hanya di area T-Zone yang berkomedo, dan AHA (Lactic Acid) di area pipi jika kusam.", icon: "fa-sparkles" },
+                    { name: "Serum Hidrasi", desc: "Serum Hyaluronic Acid atau Niacinamide konsentrasi rendah (5%) cocok untuk menyeimbangkan kulit.", icon: "fa-eye-dropper" },
+                    { name: "Pelembap Malam", desc: "Lotion atau krim sedang. Fokuskan kelembapan ekstra di area yang terasa kering.", icon: "fa-jar" }
+                ]
+            },
+            sensitif: {
+                am: [
+                    { name: "Pembersih Wajah (Milky/Lotion)", desc: "Gunakan pembersih tanpa busa (non-SLS), tanpa parfum, dan tanpa alkohol. Tekstur susu/lotion sangat disarankan.", icon: "fa-pump-soap" },
+                    { name: "Soothing Toner/Spray", desc: "Toner atau face mist dengan kandungan Centella Asiatica (Cica), Mugwort, atau Aloe Vera untuk menenangkan kemerahan.", icon: "fa-bottle-water" },
+                    { name: "Pelembap (Barrier Repair)", desc: "Pelembap dengan kandungan Ceramide, Panthenol, atau Cholesterol untuk memperkuat lapisan pelindung kulit.", icon: "fa-jar" },
+                    { name: "Sunscreen (Physical/Mineral)", desc: "Pilih Mineral Sunscreen (mengandung Zinc Oxide / Titanium Dioxide) karena lebih minim risiko iritasi dibanding Chemical Sunscreen.", icon: "fa-sun-plant-wilt" }
+                ],
+                pm: [
+                    { name: "Cleansing Balm (Gentle)", desc: "Hindari kapas (micellar water) karena gesekan fisik bisa membuat kulit sensitif iritasi. Cleansing balm yang meleleh adalah pilihan terbaik.", icon: "fa-droplet" },
+                    { name: "Milky Cleanser", desc: "Cuci muka dengan sabun yang sangat lembut tanpa dilarutkan busa terlalu banyak.", icon: "fa-pump-soap" },
+                    { name: "Serum Calming (Opsional)", desc: "Serum khusus untuk menenangkan kulit (soothing serum) atau repairing serum. Hindari bahan aktif keras (AHA/BHA/Retinol persentase tinggi).", icon: "fa-eye-dropper" },
+                    { name: "Pelembap Ekstra", desc: "Kunci dengan krim pelembap yang fokus memperbaiki skin barrier (Ceramide/Oat/Panthenol) agar kulit tenang saat tidur.", icon: "fa-jar" }
+                ]
+            }
+        };
+
+        // DOM Elements
+        const skinTypeSelect = document.getElementById('skin-type');
+        const amRoutineContainer = document.getElementById('am-routine');
+        const pmRoutineContainer = document.getElementById('pm-routine');
+
+        // Function to generate step HTML
+        function generateStepHTML(step, index, type) {
+            const isPM = type === 'pm';
+            const iconBg = isPM ? 'bg-purple-100' : 'bg-pink-100';
+            const iconColor = isPM ? 'text-purple-500' : 'text-pink-500';
+            const numberColor = isPM ? 'bg-purple-500' : 'bg-pink-500';
+            
+            return `
+                <div class="relative flex items-start group">
+                    <div class="flex-shrink-0 mr-4 flex flex-col items-center">
+                        <!-- Number badge -->
+                        <div class="w-6 h-6 rounded-full ${numberColor} text-white flex items-center justify-center text-xs font-bold z-10 shadow-sm relative mt-1">
+                            ${index + 1}
+                        </div>
+                        <!-- Vertical line for timeline effect -->
+                        ${index !== 3 && index !== 4 ? `<div class="h-full w-0.5 bg-gray-200 mt-2 group-last:hidden absolute top-7 bottom-[-20px] left-3"></div>` : ''}
+                    </div>
+                    
+                    <div class="bg-pink-50/50 hover:bg-pink-50 border border-pink-100 rounded-xl p-4 w-full transition-colors duration-300">
+                        <div class="flex items-center mb-2">
+                            <div class="${iconBg} ${iconColor} w-8 h-8 rounded-lg flex items-center justify-center mr-3">
+                                <i class="fa-solid ${step.icon} text-sm"></i>
+                            </div>
+                            <h3 class="font-bold text-gray-800 text-lg">${step.name}</h3>
+                        </div>
+                        <p class="text-gray-600 text-sm leading-relaxed ml-11">
+                            ${step.desc}
+                        </p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to render routines
+        function renderRoutines(skinType) {
+            const data = skincareData[skinType];
+            
+            // Add slight fade effect during change
+            amRoutineContainer.style.opacity = '0';
+            pmRoutineContainer.style.opacity = '0';
+            
+            setTimeout(() => {
+                // AM HTML
+                let amHTML = '';
+                data.am.forEach((step, index) => {
+                    amHTML += generateStepHTML(step, index, 'am');
+                });
+                amRoutineContainer.innerHTML = amHTML;
+
+                // PM HTML
+                let pmHTML = '';
+                data.pm.forEach((step, index) => {
+                    pmHTML += generateStepHTML(step, index, 'pm');
+                });
+                pmRoutineContainer.innerHTML = pmHTML;
+
+                amRoutineContainer.style.transition = 'opacity 0.4s ease';
+                pmRoutineContainer.style.transition = 'opacity 0.4s ease';
+                amRoutineContainer.style.opacity = '1';
+                pmRoutineContainer.style.opacity = '1';
+            }, 150);
+        }
+
+        // Event Listener
+        skinTypeSelect.addEventListener('change', (e) => {
+            renderRoutines(e.target.value);
+        });
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderRoutines('normal');
+        });
+    </script>
+</body>
+</html>
